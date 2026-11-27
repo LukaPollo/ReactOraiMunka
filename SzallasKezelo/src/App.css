@@ -1,0 +1,36 @@
+.app {
+  width: min(100%, 1000px);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 24px 28px 36px;
+}
+
+.app > h1 {
+  margin: 0 0 18px;
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.summary-card {
+  margin-bottom: 22px;
+  padding: 13px 16px;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 2px 7px rgb(25 35 55 / 7%);
+}
+
+.summary-card p {
+  margin: 3px 0;
+  color: #545b66;
+  font-size: 12px;
+}
+
+.summary-card p:first-child {
+  color: #20232a;
+}
+
+@media (max-width: 600px) {
+  .app {
+    padding: 20px 16px 28px;
+  }
+}
