@@ -1,10 +1,11 @@
 import { useState } from 'react'
-import Student from "./component/Student"
+
+import './App.css'
 
 function App() {
-  return (
+  return(
     <>
-    <Student />
+    
     </>
   )
 }

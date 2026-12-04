@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="hu">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Student Registration Form</title>
+    <style>
+        body {
+            font-family: "Times New Roman", Times, serif;
+            background-color: #ffe6e6;
+            /* Halvány rózsaszín háttér */
+            color: #000;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .form-container {
+            width: 100%;
+            max-width: 800px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 40px;
+            font-weight: bold;
+        }
+
+        /* Sorok elrendezése */
+        .form-row {
+            display: flex;
+            margin-bottom: 18px;
+            align-items: center;
+            /* Függőleges középre igazítás */
+        }
+
+        /* Bal oldali címkék */
+        .label-col {
+            width: 220px;
+            font-size: 22px;
+            text-align: left;
+            flex-shrink: 0;
+            /* Ne zsugorodjon össze */
+        }
+
+        /* Jobb oldali bemeneti terület */
+        .input-col {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Általános bemeneti mező stílus */
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            max-width: 520px;
+            /* Fix szélesség a nagy mezőknek */
+            height: 32px;
+            border: 1px solid #999;
+            border-radius: 3px;
+            padding: 0 8px;
+            font-family: inherit;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        /* A kisebb, egyedi mezők (pl. dátum, telefonszám) */
+        .input-small {
+            width: 70px !important;
+            margin-right: 5px;
+        }
+
+        .input-medium {
+            width: 100px !important;
+            margin-right: 5px;
+        }
+
+        /* Különlegesebb mezők (pl. Vezetéknév) */
+        .input-name {
+            width: 180px !important;
+            margin-right: 5px;
+        }
+
+        /* Szövegek a mezők mellett */
+        .separator {
+            font-size: 20px;
+            margin: 0 8px;
+        }
+
+        .hint-text {
+            font-style: italic;
+            font-size: 20px;
+            margin-left: 10px;
+        }
+
+        /* Rádiógombok és jelölőnégyzetek */
+        .radio-group,
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        label.inline-label {
+            display: flex;
+            align-items: center;
+            font-size: 22px;
+            cursor: default;
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin: 0 6px 0 0;
+        }
+
+        /* Legördülő menü */
+        select {
+            width: 100%;
+            max-width: 520px;
+            height: 34px;
+            border: 1px solid #999;
+            border-radius: 3px;
+            font-family: inherit;
+            font-size: 16px;
+            padding: 0 5px;
+            background-color: #fff;
+        }
+
+        /* Fájlfeltöltés */
+        input[type="file"] {
+            font-family: inherit;
+            font-size: 16px;
+        }
+
+        /* Szövegterület (Address) */
+        textarea {
+            width: 100%;
+            max-width: 520px;
+            height: 120px;
+            border: 1px solid #999;
+            border-radius: 3px;
+            padding: 8px;
+            font-family: inherit;
+            font-size: 16px;
+            resize: vertical;
+            box-sizing: border-box;
+        }
+
+        /* Gomb */
+        .button-row {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+            padding-left: 220px;
+            /* Hogy a mezőkhöz igazodjon, ne a címkéhez */
+        }
+
+        input[type="submit"] {
+            font-family: inherit;
+            font-size: 18px;
+            padding: 5px 20px;
+            background-color: #f0f0f0;
+            border: 1px solid #777;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #e0e0e0;
+        }
+
+        /* Placeholder szöveg stílusa */
+        ::placeholder {
+            color: #777;
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="form-container">
+        <h1>Student Registration Form</h1>
+
+        <form action="#" method="post" enctype="multipart/form-data">
+
+            <!-- Roll no. -->
+            <div class="form-row">
+                <div class="label-col">Roll no. :</div>
+                <div class="input-col">
+                    <input type="text" name="roll_no">
+                </div>
+            </div>
+
+            <!-- Student name -->
+            <div class="form-row">
+                <div class="label-col">Student name :</div>
+                <div class="input-col">
+                    <input type="text" name="first_name" class="input-name" placeholder="First Name">
+                    <span class="separator">-</span>
+                    <input type="text" name="last_name" class="input-name" placeholder="Last Name">
+                </div>
+            </div>
+
+            <!-- Father's name -->
+            <div class="form-row">
+                <div class="label-col">Father's name :</div>
+                <div class="input-col">
+                    <input type="text" name="father_name">
+                </div>
+            </div>
+
+            <!-- Date of birth -->
+            <div class="form-row">
+                <div class="label-col">Date of birth :</div>
+                <div class="input-col">
+                    <input type="text" name="dob_day" class="input-small" placeholder="Day">
+                    <span class="separator">-</span>
+                    <input type="text" name="dob_month" class="input-medium" placeholder="Month">
+                    <span class="separator">-</span>
+                    <input type="text" name="dob_year" class="input-medium" placeholder="Year">
+                    <span class="hint-text">(DD-MM-YYYY)</span>
+                </div>
+            </div>
+
+            <!-- Mobile no. -->
+            <div class="form-row">
+                <div class="label-col">Mobile no. :</div>
+                <div class="input-col">
+                    <input type="text" name="country_code" class="input-small" value="+91" style="text-align: center;">
+                    <span class="separator">-</span>
+                    <input type="text" name="mobile_no">
+                </div>
+            </div>
+
+            <!-- Email id -->
+            <div class="form-row">
+                <div class="label-col">Email id :</div>
+                <div class="input-col">
+                    <input type="email" name="email">
+                </div>
+            </div>
+
+            <!-- Password -->
+            <div class="form-row">
+                <div class="label-col">Password :</div>
+                <div class="input-col">
+                    <input type="password" name="password">
+                </div>
+            </div>
+
+            <!-- Gender -->
+            <div class="form-row">
+                <div class="label-col">Gender :</div>
+                <div class="input-col radio-group">
+                    <label class="inline-label"><input type="radio" name="gender" value="male"> Male</label>
+                    <label class="inline-label"><input type="radio" name="gender" value="female"> Female</label>
+                </div>
+            </div>
+
+            <!-- Department -->
+            <div class="form-row">
+                <div class="label-col">Department :</div>
+                <div class="input-col checkbox-group">
+                    <label class="inline-label"><input type="checkbox" name="dept" value="cse"> CSE</label>
+                    <label class="inline-label"><input type="checkbox" name="dept" value="it"> IT</label>
+                    <label class="inline-label"><input type="checkbox" name="dept" value="ece"> ECE</label>
+                    <label class="inline-label"><input type="checkbox" name="dept" value="civil"> Civil</label>
+                    <label class="inline-label"><input type="checkbox" name="dept" value="mech"> Mech</label>
+                </div>
+            </div>
+
+            <!-- Course -->
+            <div class="form-row">
+                <div class="label-col">Course :</div>
+                <div class="input-col">
+                    <select name="course">
+                        <option value="">----------------------- Select Current Course's -----------------------
+                        </option>
+                        <option value="btech">B.Tech</option>
+                        <option value="mtech">M.Tech</option>
+                        <option value="bsc">B.Sc</option>
+                        <option value="msc">M.Sc</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Student photo -->
+            <div class="form-row">
+                <div class="label-col">Student photo :</div>
+                <div class="input-col">
+                    <input type="file" name="student_photo">
+                </div>
+            </div>
+
+            <!-- City -->
+            <div class="form-row">
+                <div class="label-col">City :</div>
+                <div class="input-col">
+                    <input type="text" name="city">
+                </div>
+            </div>
+
+            <!-- Address -->
+            <div class="form-row">
+                <div class="label-col" style="align-self: flex-start; padding-top: 5px;">Address :</div>
+                <div class="input-col">
+                    <textarea name="address"></textarea>
+                </div>
+            </div>
+
+            <!-- Register Button -->
+            <div class="button-row">
+                <input type="submit" value="Register">
+            </div>
+
+        </form>
+    </div>
+
+</body>
+
+</html>
