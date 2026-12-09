@@ -1,13 +1,9 @@
-import { useState } from 'react'
-
-import './App.css'
+import User from './component/User.jsx';
 
 function App() {
-  return(
-    <>
-    
-    </>
-  )
+    return (
+        <User />
+    );
 }
 
-export default App
+export default App;
