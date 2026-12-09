@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import './StudentForm.css';
+import { useState } from 'react'
 
 export default function Form() {
     const [formData, setFormData] = useState({
@@ -10,7 +9,7 @@ export default function Form() {
         dob_day: '',
         dob_month: '',
         dob_year: '',
-        country_code: '+91',
+        country_code: '',
         mobile_no: '',
         email: '',
         password: '',
@@ -44,14 +43,12 @@ export default function Form() {
             <h1>Student Registration Form</h1>
 
             <form onSubmit={handleSubmit}>
-
                 <div className="form-row">
                     <div className="label-col">Roll no. :</div>
                     <div className="input-col">
                         <input type="text" name="roll_no" value={formData.roll_no} onChange={handleChange} />
                     </div>
                 </div>
-
                 <div className="form-row">
                     <div className="label-col">Student name :</div>
                     <div className="input-col">
@@ -60,7 +57,6 @@ export default function Form() {
                         <input type="text" name="last_name" className="input-name" placeholder="Last Name" value={formData.last_name} onChange={handleChange} />
                     </div>
                 </div>
-
                 <div className="form-row">
                     <div className="label-col">Father's name :</div>
                     <div className="input-col">
@@ -79,30 +75,26 @@ export default function Form() {
                         <span className="hint-text">(DD-MM-YYYY)</span>
                     </div>
                 </div>
-
                 <div className="form-row">
                     <div className="label-col">Mobile no. :</div>
                     <div className="input-col">
-                        <input type="text" name="country_code" className="input-small country-code" value={formData.country_code} onChange={handleChange} />
+                        <input type="text" name="country_code" className="input-small" style={{ textAlign: 'center' }} value={formData.country_code} onChange={handleChange} />
                         <span className="separator">-</span>
                         <input type="text" name="mobile_no" value={formData.mobile_no} onChange={handleChange} />
                     </div>
                 </div>
-
                 <div className="form-row">
                     <div className="label-col">Email id :</div>
                     <div className="input-col">
                         <input type="email" name="email" value={formData.email} onChange={handleChange} />
                     </div>
                 </div>
-
                 <div className="form-row">
                     <div className="label-col">Password :</div>
                     <div className="input-col">
                         <input type="password" name="password" value={formData.password} onChange={handleChange} />
                     </div>
                 </div>
-
                 <div className="form-row">
                     <div className="label-col">Gender :</div>
                     <div className="input-col radio-group">
@@ -114,7 +106,6 @@ export default function Form() {
                         </label>
                     </div>
                 </div>
-
                 <div className="form-row">
                     <div className="label-col">Department :</div>
                     <div className="input-col checkbox-group">
@@ -135,7 +126,6 @@ export default function Form() {
                         </label>
                     </div>
                 </div>
-
                 <div className="form-row">
                     <div className="label-col">Course :</div>
                     <div className="input-col">
@@ -148,28 +138,24 @@ export default function Form() {
                         </select>
                     </div>
                 </div>
-
                 <div className="form-row">
                     <div className="label-col">Student photo :</div>
                     <div className="input-col">
                         <input type="file" name="student_photo" onChange={handleChange} />
                     </div>
                 </div>
-
                 <div className="form-row">
                     <div className="label-col">City :</div>
                     <div className="input-col">
                         <input type="text" name="city" value={formData.city} onChange={handleChange} />
                     </div>
                 </div>
-
                 <div className="form-row">
-                    <div className="label-col address-label">Address :</div>
+                    <div className="label-col" style={{ alignSelf: 'flex-start', paddingTop: '5px' }}>Address :</div>
                     <div className="input-col">
                         <textarea name="address" value={formData.address} onChange={handleChange} />
                     </div>
                 </div>
-
                 <div className="button-row">
                     <input type="submit" value="Register" />
                 </div>

@@ -1,14 +1,5 @@
-import { useState } from 'react'
-import StudentForm from "../src/component/StudentForm";
+import Form from '../component/Student.jsx';
 
-import './App.css'
-
-function App() {
-  return(
-    <>
-      <StudentForm />
-    </>
-  )
+export default function App() {
+    return <Form />;
 }
-
-export default App
